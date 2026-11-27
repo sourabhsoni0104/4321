@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+{\bfseries\LARGE Infinitely many poles for involutions\\[3pt] avoiding 4321 and 4231}\par
+Research note \hfill 27 November 2026
+
+\textbf{Problem.} Let $F(x,y)=\sum_{\pi}x^{|\pi|}y^{\mathrm{des}(\pi)}$, summed over finite involutions avoiding both patterns, including the empty permutation. An involution is a permutation equal to its inverse. Avoidance excludes every four-term subsequence with the relative order of either listed pattern. Barnabei, Castronuovo and Silimbani ask whether $F(x,1)$ is non-D-finite and whether the descent-refined $F(x,y)$ is D-finite [1, Question 8.17].
+
+\textbf{Theorem.} The germ $F(x,1)$ has a meromorphic continuation along $0<x<1/2$ with infinitely many distinct real poles accumulating at $1/2$. Consequently both $F(x,1)$ and $F(x,y)$ are non-D-finite.
+
+\section*{1. A tridiagonal representation}
+Set $x=x(s)=s/(1+s^2)$ and $q=s^2$. At the origin $s$ is the small root of $xs^2-s+x=0$. Write $H(s)=F(x(s),1)$. Theorem 8.18 of [1], specialized at $y=1$, gives
+\[
+ H(s)=\frac{1-q^2}{\displaystyle a_0-
+  \frac{b_0^2}{\displaystyle a_1-
+  \frac{b_1^2}{\displaystyle a_2-\cdots}}},
+\quad
+\begin{aligned}
+a_0&=1-q-s,\\
+a_j&=(1-q)^2-s(1+q)q^j &&(j\ge1),\\
+b_j&=s q^{j+1} &&(j\ge0).
+\end{aligned}
+\]
+Indeed the authors' $u_0,\sigma$ become $s,1$, respectively. Their prefactor simplifies to $s(1-q)/x=1-q^2$, and the successive partial numerators become $s^6,s^{10},s^{14},\ldots$.
+
+Let $J(s)$ act on $\ell^2(\{0,1,\ldots\})$ with diagonal $a_j$ and both adjacent diagonals $-b_j$. Let $e_j$ denote its coordinate vectors. Near $s=0$ one has
+\[
+             H(s)=(1-q^2)\,\big(J(s)^{-1}\big)_{00}. \tag{1}
+\]
+To justify the passage from a formal fraction, truncate after row and column $L$ and extend the finite matrix by $(1-q)^2I$ on the discarded tail. These operators converge in norm to $J$, uniformly on every disk $|s|\le r<1$, since the discarded perturbation has geometrically small row and column sums. On a sufficiently small disk all are uniformly close to $I$, so their inverses converge uniformly there. Successive elimination gives the finite continued fraction as the first inverse entry times $1-q^2$. Its coefficients stabilize to those of the displayed formal fraction since $b_j^2$ has order $4j+6$ and the partial denominators have constant term one. This identifies the analytic limit with the required germ.
+
+\newpage
+\section*{2. Eliminate an invertible tail}
+Fix $0<r<1$. Put $c(s)=(1-s^2)^2$. On $|s|\le r$ one has $|c(s)|\ge(1-r^2)^2$. Let $T_N$ be the compression of $J$ to coordinates $N,N+1,\ldots$. The entries in each row of $T_N-cI$ have total absolute value at most
+\[
+ r(1+r^2)r^{2N}+2r^{2N+1}.
+\]
+The same bound holds for column sums, hence for operator norm. Choose $N\ge2$ so large that this is less than $(1-r^2)^2$. The Neumann series gives an analytic inverse for $T_N$ on $|s|<r$, including at every real parameter in that interval.
+
+On coordinates $0,\ldots,N-1$ form the Schur complement $S_N$ of $T_N$. The single edge between the two blocks means that $S_N$ is the leading $N$-by-$N$ block of $J$ with just its final diagonal entry changed by
+\[
+                 -b_{N-1}^2(T_N^{-1})_{NN}.
+\]
+Let $D_j$ denote the determinant of the trailing submatrix of $S_N$ starting at $j$, and set $D_N=1$. Block inversion and the cofactor formula give the continuation
+\[
+                      H(s)=(1-s^4)\frac{D_1(s)}{D_0(s)}.       \tag{2}
+\]
+Both determinants are analytic and $D_0(0)=1$. Formula (2) therefore gives a meromorphic function on $|s|<r$. All choices of $r$ and admissible $N$ agree on common disks by (1) and the identity theorem. This defines one meromorphic continuation on $|s|<1$.
+
+\textbf{Every real zero of $D_0$ in $(0,r)$ yields a pole.} For $j\le N-2$, expansion of a tridiagonal determinant gives
+\[
+                 D_j=a_jD_{j+1}-b_j^2D_{j+2}.
+\]
+If $D_0=D_1=0$ at such a parameter, then $b_j\ne0$ for every $j$ forces $D_2=D_3=\cdots=D_N=0$, contradicting $D_N=1$. Also $1-s^4>0$. This proves the assertion even if a determinant zero has higher order.
+
+\section*{3. Force arbitrarily many distinct poles}
+Fix any positive integer $m$. For each fixed $j\ge1$ one has $a_j(s)\to-2$ as $s\uparrow1$. Choose $t<1$ sufficiently close to one that $a_2(t),a_4(t),\ldots,a_{2m}(t)$ are all negative. Choose $t<r<1$ and then take an admissible $N\ge 2m+2$ as above. Keeping this single $N$ fixed, consider the continuous real symmetric matrix $S_N(s)$ for $0\le s\le t$.
+
+At zero $S_N(0)=I$. At $t$ its quadratic form is negative definite on $\mathrm{span}\{e_2,e_4,\ldots,e_{2m}\}$. These coordinates are pairwise nonadjacent and omit the corrected last diagonal. Thus $S_N(t)$ has at least $m$ strictly negative eigenvalues by the variational principle.
+
+\newpage
+Order the eigenvalues of $S_N(s)$ increasingly, counting multiplicities. They vary continuously with $s$. Each of the first $m$ starts positive and ends strictly negative, so each vanishes somewhere in $(0,t)$. Their zeros occur at distinct parameters whenever they belong to different ordered eigenvalues. In fact, at any $s>0$ the first coordinate determines a kernel vector by the successive row equations, since all the off-diagonals are nonzero. The kernel dimension is therefore at most one, and symmetry makes the algebraic multiplicity of zero at most one as well.
+
+We have obtained at least $m$ distinct zeros of $D_0$ in $(0,t)$, all genuine poles by (2). Since $m$ was arbitrary, $H$ has infinitely many real poles in $(0,1)$. Meromorphicity on the disk excludes accumulation on compact subintervals and at zero. Thus these poles accumulate at one.
+
+\section*{4. Return to the counting series}
+The map $x(s)$ increases from zero to $1/2$ on $0<s<1$, and
+\[
+                  x'(s)=\frac{1-s^2}{(1+s^2)^2}>0 .
+\]
+The inverse branch at zero continues along this interval. Its local invertibility transfers each pole, with its order, to a distinct pole of the meromorphic continuation of $F(x,1)$. Their images accumulate at $1/2$.
+
+A univariate D-finite germ satisfies a nonzero homogeneous linear differential equation with polynomial coefficients. At a pole, the highest derivative has strictly larger pole order than every lower derivative, so its polynomial coefficient must vanish there. The differential equation persists under analytic continuation. A nonzero polynomial has only finitely many roots, contradicting the infinite set of poles just proved.
+
+Finally, bivariate D-finiteness would give an equation
+\[
+         \sum_{k=0}^d p_k(x,y)\,\partial_x^k F(x,y)=0,
+         \qquad p_k\in\mathrm C[x,y],\quad p_d\ne0,
+\]
+by linear dependence of the $x$-derivatives over $\mathrm C(x,y)$ and clearing denominators. Divide out the largest common power of $y-1$ from the coefficients. Each coefficient of $x^n$ in $F$ is a polynomial in $y$, so evaluation at $y=1$ is legitimate and yields a nonzero differential operator annihilating $F(x,1)$. This contradicts the univariate conclusion. \hfill\rule{5pt}{5pt}
+
+\section*{Sources and status}
+[1] M. Barnabei, N. Castronuovo and M. Silimbani, \textnormal{Involutions avoiding 4321 and another pattern of length four}, September 2026. Question 8.17 states the problem, Theorem 8.18 supplies the continued fraction, and Section 9 lists the proof as open. \href{https://arxiv.org/html/2609.39952v1}{arXiv:2609.39952v1}.
+
+[2] N. Castronuovo, \href{https://oeis.org/A399659}{OEIS A399659}, October 2026. The entry records the specialized fraction and the conjecture. Searches on 27 November 2026 by title, arXiv identifier, question number and sequence identifier located no earlier resolution. Priority is subject to that search limitation. This manuscript has not undergone independent peer review.
+\end{document}
